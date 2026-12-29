@@ -20,15 +20,15 @@ import re
 import ida_domain
 from ida_domain.operands import MemoryOperand, ImmediateOperand
 from ida_domain.names import SetNameFlags
-from PyQt5.QtWidgets import (
-    QMessageBox,
-    QDialog,
-    QVBoxLayout,
-    QLabel,
-    QTextEdit,
-    QPushButton,
-    QHBoxLayout,
-)
+from cs2_tools.qt_compat import QtWidgets, exec_dialog
+
+QMessageBox = QtWidgets.QMessageBox
+QDialog = QtWidgets.QDialog
+QVBoxLayout = QtWidgets.QVBoxLayout
+QLabel = QtWidgets.QLabel
+QTextEdit = QtWidgets.QTextEdit
+QPushButton = QtWidgets.QPushButton
+QHBoxLayout = QtWidgets.QHBoxLayout
 
 
 def _log(verbose: bool, message: str) -> None:
@@ -1003,7 +1003,7 @@ def run_convar_renamer(db: ida_domain.Database) -> None:
 
     # Show preview dialog
     dialog = ConVarPreviewDialog(renames)
-    if dialog.exec_() != QDialog.Accepted:
+    if exec_dialog(dialog) != QDialog.Accepted:
         print("[ConVarRenamer] Rename operation cancelled by user")
         return
 

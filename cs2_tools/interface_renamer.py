@@ -21,7 +21,11 @@ import re
 import ida_domain
 from ida_domain.names import SetNameFlags
 from ida_idaapi import ea_t
-from PyQt5 import QtWidgets
+
+from cs2_tools import qt_compat
+
+QtWidgets = qt_compat.QtWidgets
+exec_dialog = qt_compat.exec_dialog
 
 
 def msg(s: str) -> None:
@@ -293,7 +297,7 @@ def run_interface_renamer(db: ida_domain.Database) -> None:
         app = QtWidgets.QApplication([])
 
     dialog = RenameDialog(len(renames), renames)
-    if dialog.exec_() == QtWidgets.QDialog.Accepted:
+    if exec_dialog(dialog) == QtWidgets.QDialog.Accepted:
         success_count = 0
         fail_count = 0
 

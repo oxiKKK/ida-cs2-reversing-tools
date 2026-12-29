@@ -8,7 +8,10 @@ from typing import Optional
 
 import ida_domain
 from ida_idaapi import ea_t
-from PyQt5 import QtWidgets
+
+from cs2_tools import qt_compat
+
+QtWidgets = qt_compat.QtWidgets
 
 
 def msg(s: str) -> None:

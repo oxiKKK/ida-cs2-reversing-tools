@@ -21,9 +21,9 @@ Happy Reversing!
 
 ## Requirements
 
-- IDA Pro 9.0 or later (with [ida_domain](https://github.com/HexRaysSA/ida-domain) API support)
+- IDA Pro 9.1 or later (with [ida_domain](https://github.com/HexRaysSA/ida-domain) API support)
 - Python 3.x
-- PyQt5
+- PySide6 (IDA 9.2 and later) or PyQt5 (older versions), both bundled with IDA
 
 ## Installation
 
