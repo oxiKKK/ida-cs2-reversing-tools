@@ -13,12 +13,16 @@ License: MIT
 VERSION = "1.0.0"
 AUTHOR = "oxiKKK"
 
-from typing import List, Optional
+from typing import Any, List, Optional
 
 import ida_domain
 import idaapi
 
-from PyQt5 import QtCore, QtWidgets
+from cs2_tools import qt_compat
+
+QtCore = qt_compat.QtCore
+QtWidgets = qt_compat.QtWidgets
+exec_dialog = qt_compat.exec_dialog
 
 
 # Import tool modules
@@ -105,9 +109,7 @@ class MarkedPseudocodeDumperAction(ToolAction):
 class CS2ToolsMenu(QtWidgets.QDialog):
     """Main menu dialog for CS2 Reversing Tools."""
 
-    def __init__(
-        self, actions: List[ToolAction], parent: Optional[QtWidgets.QWidget] = None
-    ):
+    def __init__(self, actions: List[ToolAction], parent: Optional[Any] = None):
         super().__init__(parent)
         self.actions = actions
         self.selected_action: Optional[ToolAction] = None
@@ -189,8 +191,8 @@ class CS2ToolsMenu(QtWidgets.QDialog):
 
     def update_description(
         self,
-        current: Optional[QtWidgets.QListWidgetItem],
-        previous: Optional[QtWidgets.QListWidgetItem],
+        current: Optional[Any],
+        previous: Optional[Any],
     ) -> None:
         """Update the description box when selection changes."""
         if current:
@@ -204,7 +206,7 @@ class CS2ToolsMenu(QtWidgets.QDialog):
             self.desc_box.clear()
             self.run_button.setEnabled(False)
 
-    def on_tool_selected(self, item: QtWidgets.QListWidgetItem) -> None:
+    def on_tool_selected(self, item: Any) -> None:
         """Handle double-click on tool."""
         self.selected_action = item.data(QtCore.Qt.UserRole)
         self.accept()
@@ -288,7 +290,7 @@ class CS2ReversingTools(idaapi.plugin_t):
             app = QtWidgets.QApplication([])
 
         dialog = CS2ToolsMenu(self.actions)
-        if dialog.exec_() == QtWidgets.QDialog.Accepted:
+        if exec_dialog(dialog) == QtWidgets.QDialog.Accepted:
             if dialog.run_all_selected:
                 print("[CS2Tools] Executing all tools...")
                 for action in self.actions:

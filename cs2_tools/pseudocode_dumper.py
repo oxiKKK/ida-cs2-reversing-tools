@@ -14,7 +14,12 @@ import re
 import ida_diskio
 import ida_domain
 import ida_nalt
-from PyQt5.QtWidgets import QFileDialog, QMessageBox
+import idc
+
+from cs2_tools.qt_compat import QtWidgets
+
+QFileDialog = QtWidgets.QFileDialog
+QMessageBox = QtWidgets.QMessageBox
 
 
 DEFAULT_MARK_BGCOLOR = 0x50351B
@@ -59,7 +64,8 @@ def _get_marked_functions(
         if func is None:
             continue
 
-        if int(func.color) != int(mark_color):
+        color = idc.get_func_attr(func.start_ea, idc.FUNCATTR_COLOR)
+        if int(color) != int(mark_color):
             continue
 
         name = db.functions.get_name(func) or f"sub_{func.start_ea:X}"
